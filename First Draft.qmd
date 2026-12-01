@@ -1,0 +1,144 @@
+---
+title: "First Draft"
+format: pdf
+editor: visual
+---
+
+Using literate programming, your draft write-up should include an introduction, contextualization (e.g., literature review, background of problem, etc.), description of the data, ethical challenges and how you’ve addressed them, well-described analysis, conclusion, and references. It should be clear what *you* did to go “beyond” for the data science capstone.
+
+## Introduction
+
+The Holocaust stands as one of the most devastating atrocities in history, resulting in the systematic murder of six million Jews by Nazi Germany and its collaborators, alongside the persecution and murder of millions of other victims. Before the war, about 9.5 million Jews lived in Europe, more than 60% of the world’s Jewish population. Between 1933 and 1945, two out of every three were murdered, and by the end of the war, about 3.5 million European Jews remained. When the conflict ended in 1945, survivors were largely left without their families, homes, and belongings, and many faced continued violence when they tried to return home. By the end of 1946, roughly 250,000 Jewish survivors were living in temporary Displaced Persons (DP) camps in Germany, Austria, and Italy, while others had fled to safer countries.
+
+Survivors then faced a second set of difficult decisions: whether to stay in Europe, when to leave, and where to rebuild their lives. Historians have documented these decisions through case studies and individual accounts, but they remain largely unexamined from a quantitative perspective. Survivor testimonies offer a way to study them at scale. The USC Shoah Foundation’s Visual History Archive holds tens of thousands of interviews with survivors, far more than any researcher could read by hand. This paper builds a dataset from these testimonies, using text analysis to measure where survivors went between 1945 and 1955, what pushed them to leave and what drew them to their destinations, and whether they describe their postwar lives with fear or with hope. I hope to answer two key questions:
+
+1.  What can survivors’ testimonies tell us about where they went after the war and why? This includes the fear and threat they describe, the immigration policies and aid organizations that shaped their moves, and whether they narrate their postwar lives with hope through their language, marriage, and children.
+
+2.  How accurately can text analysis capture these experiences? I compare the measures extracted from the testimonies to my own close reading of a sample of transcripts.
+
+We are approaching one hundred years since the beginning of the Holocaust. Many survivors are no longer here to tell their stories and serve as historical ambassadors of the mass violence they faced. Soon, we will no longer be able to hear from survivors directly, and their recorded testimonies will become the primary record of what they experienced. Remembering the Holocaust is not only an act of remembrance but also a commitment to understanding the consequences of mass violence and preventing similar atrocities in the future.
+
+A quantitative approach can strengthen this effort by providing systematic evidence of how conflict and fear shape migration, a connection with significant policy implications. Recent waves of refugees fleeing conflict in Syria and Ukraine underscore the continued relevance of understanding how violence and instability drive displacement.
+
+## Historical Context (Background of Problem)
+
+The Holocaust was the largest persecution in history and liberation in 1945 did not end displacement for Jewish survivors. The Allies set up assemble centers across Germany, Austria and Italy. To begin, the United Nations Relief and Rehabilitation Administration (UNRRA) managed hundreds of displaced persons camps. The Allies assumed that most displaced people would go home, however, most Jewish survivors had no home to return to. The early conditions were poor, and often times Jewish survivors were placed alongside Nazi soldiers. In August 1945, Earl Harrison reported to President Truman on the camp conditions, and recommended a mass population transfer from Europe and resettlement in British controlled Palestine or the United States. Truman then ordered DPs, especially widows and orphans, be given preference in US immigration quotas (USHMM). In 1947 UNRRA ran our of funds, and its tasks were taken over by the International Refugee Organization (IRO). The IRO ran the camps and organized resettlement abroad for the rest of the period.
+
+Many survivors who tried to go home, particularly Poland or the Soviet Union found continued violence. Historians estimate that at least 1,000 Jews were murdered in Poland after liberation (Yad Vashem). The most infamous attack was Kielce on July 4, 1946, a pogrom in which 42 Jews were killed and about 50 more were wounded (USHMM). Kielce turned a steady departure into a quick need to get out. The Brihah ("flight or "escape") was an underground network that moved Jews west across borders toward the DP camps and from there, towards Palestine. The "Brihah organization suggests that between August 1945 and the end of June 1946 over (before the mass movement following the Kielce pogrom) over 48,000 Jews left Poland in this manner. After July 1946, at least 90,000 more Jews left Poland. The total number is not known with certainty, but it is likely that at least 150,000 Jews reached displaced persons camp (and, subsequently, Palestine or Israel) with the help of the Brihah movement" (Holocaust Encyclopedia). The quick movement after Kielce matters for this project for two reasons. It shows how a direct threat changed when survivors chose to leave. It also determined which survivors later qualified for US immigration.
+
+Survivors options depended on the immigration rules of the countries that would take them, and those rules changed several times between 1945 and 1952. Under the British White Paper of 1939, the UK government capped Jewish immigration to Palestine to 75,000 for 5 years. Organizations ran illegal voyages, and between August 1946 and May 1948, the British government intercepted more than 50,000 Holocaust survivors seeking to resettle in Palestine and help them in camps on Cyprus (USHMM). On May 14, 1948, the state of Israel was established and the restrictions ended, leading to about 136,000 Jewish DPs going to Israel (USHMM).
+
+The Truman Directive of December 22, 1945 gave DPs priority within their existing quotas, but there quotas were small. In June of 1948, the Displaced Persons Act authorized 200,000 DPs to enter the United States, however at first the Act contained restrictive provisions that disadvantaged many Jewish Holocaust survivors. For example applicants had to enter a displaced persons camp on or before December 22, 1945 and many survivors who fled postwar antisemitism and pogroms in Poland and Eastern Europe entered those camps after that date and were excluded. Congress amended the Act in 1950 and moved the eligibility date to January 1st, 1949. Over the life of the program, over 80,000 Jewish DPs had immigrated to the US under these acts, with help from Jewish agencies. That was a small share of the around 400,000 DPs admitted in total (USHMM). About 20,000 Jewish DPs went to other nations, including Canada and South Africa. Others went to Australia and Latin America, each under its own quotas and sponsorship rules. Almost all of the DP camps were closed by 1952 (USHMM).
+
+Survivors were supported through aid organizations. The IRO was the UN agency that ran the camps from 1947. The American Jewish Joint Distribution Committee (JDC) provided food, clothing, schooling and other support in the camps. The Hebrew Immigrant Aid Society (HIAS) helped Jewish emigrants with visas, affidavits, sponsors and travel, especially to the United States.
+
+## Literature Review
+
+This project draws on four bodies work. The first establishes what is known about survivors postwar lives. The second shows how migration under threat has been measure. The third and fourth ask whether survivors' own accounts can be turned into reliable data, and how.
+
+Historians have written in depth about Jewish DPs. Dinnerstein's *America and the Survivors of the Holocaust* (1982) traces how US policy developed, including the
+
+## Data Collection
+
+The data for this paper is drawn from the USC Visual History Archive (VHA) which holds roughly 61,000 recorded interviews with survivors and witnesses of the Holocaust. Existing quantitative work on post-war Jewish migration is limited. The closest methodological precedent, Buggle et al. (2023), builds its dataset from records held by the German Federal Archives. Access to those records is restricted, so I could not replicate that design for the post-war period. The VHA offered a workable alternative. Its testimonies are transcribed and searchable, and the Claremont Colleges provide institutional access. My earlier research on displaced persons in the Czech Republic after the war also familiarized me with the archive’s structure.
+
+Out of more then 60,000 testimonies, I filtered for three factors. First, I narrowed down to only testimonies from the Holocaust, second I refined my search for only testimonies in English, and lastly, I had to search for testimonies with transcripts. That left me with around 6,000 eligible testimonies. From this pool, I manually collected \[101\] testimonies (I plan to do more), selected by copy and pasting each transcript from the VHA into R Studio. I saved each transcript as a separate plain text file, one per survivor. (reword this so it is clear that I copy and pasted into a text file in R studio)
+
+I extracted structured variables from the transcript in R using regular expressions (add what regular expressions). The variables are the survivor's destination country (the first country outside Europe the survivor describes moving to after the war), mentions of immigration policy mechanisms (visas, quotas, affidavits) and air organizations - explain what this is (HIAS, the JDC, the IRO), and counts of threat and decision making language normalized per 1,000 words. I developed the keyword dictionaries iterativley. For a validation subset, I read each match in context and revised the patterns where they captured wartime events rather than post-war ones. For example, my first destination rule often picked up wartime flight and hiding locations, so the final version searches only the test that follows liberation. I then merged the extracted variables with VHA metadata, including birth year, birthplace and interview date. I plan to take a random sample of 20 testimonies and read them over to see where they went after the war and match those with what my code produced. I will then have a sentence that writes the extracted destination matched my reading in Y percent of cases and the departure year in Z percent of cases.
+
+The dataset has several limitation. Selection bias is the most important. Every person in the archive chose to testify, so the sample over-represents survivors who lived to be interviewed (usually these interviews took place in the 1990s). Restricting to English-language testimonies with transcripts further over-represents survivors who emigrated to English-speaking countries, particularly the United States, and under-represents those who moved to Israel, Latin America, or elsewhere and gave testimony in other languages. The variables r also draft from self-reported accounts given decades after the events described, sl memory of dates and the sequence of moves in imperfect, and the regular-expression extraction adds measurement error of its own. I therefore will interpret the results as describing the experiences of VHA testimony-givers rather than all survivors.
+
+The testimonies were accessed under the VHA’s terms of use for institutional users. Names were removed from the dataset before analysis, and the transcripts themselves are not shared. The extraction code is available at <https://github.com/chloedenhart/Data-Science-Capstone>.
+
+### Need to edit and add more specifics 
+
+## Analysis
+
+Also add the part about the IPUMS data
+
+## Ethical Considerations
+
+This project analyzes Holocaust survivors’ testimonies, some of the most personal records that exist. Turning these accounts into data raises several ethical challenges, which shaped how I designed the project.
+
+**1. Reducing survivors’ stories to numbers**\
+The challange is counting how often someone says “afraid” cannot capture what they lived through, and quantitative methods risk flattening individual experiences into averages. I addressed it by choosing a random 20 person sample, where I read through 20 full testimonies, and I compare the code’s results to my own reading. When the numbers and the testimony disagree, I treat the testimony as the more reliable source.
+
+**2. Judging how survivors understood their lives**\
+The challenge is labeling a testimony “optimistic” or “pessimistic” is a judgment about a person’s life. A survivor who focuses on suffering may be bearing witness, not expressing a lack of hope. I describe these measures as reflecting the language survivors used in their interviews, not their inner experience, and I do not draw conclusions about any individual from word counts alone.
+
+**3. Privacy**\
+The challeneg is interviewees are identifiable, and their testimonies mention family members and others who never chose to be part of the record. The transcripts are stored only for analysis and are never shared. The dataset I produce contains only the extracted variables, not survivors’ words, and I include only the personal details needed to understand the findings.
+
+**5. Representation and bias**\
+The testimonies do not represent all survivors. Everyone in the archive survived, lived long enough to be interviewed in the 1990s, and chose to tell their story. English-language testimonies also over-represent survivors who settled in English-speaking countries. I state these limits clearly and avoid generalizing to all survivors. I am adding non-English testimonies to broaden the sample, and I check whether the measures work equally well on translated text.
+
+**6. Accuracy and the risk of misrepresentation**\
+Automated extraction makes mistakes. In one testimony, the code built a migration path out of wartime events and later family visits. Presenting flawed data as fact could misrepresent survivors’ lives. Validation is a central part of the project. I report how accurate each variable is, label unvalidated results as preliminary, and treat the code’s errors as findings about the limits of the method rather than hiding them.
+
+## Conclusion
+
+## References
+
+One thing to think about:
+
+-   could merge dataset and look at economic impacts of the DP Act in the US
+
+Chaos and persecution leads to an influx of displaced people. Take the Cambodian genocide, Rwandan genocide, Armenian genocide as examples of persecution, the holocaust has the most in depth testimonies and data, also the largest act of persecution of a single group in history. With an influx of displaced people there is an increase in the need for countries to accept people, how do policies affect that, how will countries accept the people in Ukraine and Syria. Still need to find the purpose for project
+
+## Data Collection
+
+Collect and scrape. What visualizations and what model?
+
+## Next Steps
+
+-   Finish reading all literature
+
+-   read literature on crisis after the holocaust
+
+-   read on policies occurring during
+
+-   copy and paste more transcripts
+
+-   fix data scraping
+
+-   understand the meaning behind the
+
+-   project, what I want to get out of it, what I want the class to know about the topic
+
+## Notes
+
+Need to figure out my why I am doing this project: I am doing it to understand something about refugee crisis now? The Holocaust has the most data on it, therefore it gives a good baseline fro this subject
+
+## Sources
+
+<https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust>
+
+<https://sciencespo.hal.science/hal-03799567>
+
+-   page 5 on other sources on economic effects of migration
+
+-   page 11:The Federal Archives, however, estimate that a total of 600 thou-sand people of ethnic Jewish origin lived in Germany between 1933 and 1941 (Zimmermann, 2013). While being less precisely measured, this figure is more relevant for our purpose of working with an ethnic definition of Jewishness. Starting from the 503 thousand persons recorded as Jews according to their religious affiliation in the Census of 1933, the Archives added (i) an estimate of (non-religious) ethnic Jews according to the definition of the Nuremberg Laws, (ii) newborns in the period between 1933 and 1941, and (iii) so-called “half-breeds”, i.e., individuals with one Jewish grandparent or non-religious individuals with two Jewish grandparents. To obtain an estimate of the number of ethnic Jews that were not in the 1933 Census (where Jewishness is based on religious confession), the Archives used the 1939 Census, which contains information on both ethnic (according to the Nuremberg Laws) and the religious definitions of Jewishness. As explained in Zimmermann (2013), the Archives first compute the ratio of ethnic over confessional Jews surveyed in the 1939 Census. This reveals that 8.44% of ethnic Jews did not belong to the Jewish religious community. The Archives then apply this proportion to the population of 503 thousand confessional Jew covered in the 1933 Census, adding approximately 42 thousand Jews. Second, 13 thousand ethnic Jews individuals who were born after 1933, according to the 1939 Census, were added. 
+
+<https://vha.usc.edu/home>
+
+<https://www.thoughtco.com/displaced-jews-in-europe-1435462>
+
+-   Britannica. (n.d.). *International Refugee Organization.* <https://www.britannica.com/topic/International-Refugee-Organization-historical-UN-agency>
+
+-   Dinnerstein, L. (n.d.). *American immigration policy and the displaced persons.* Yad Vashem. <https://www.yadvashem.org/articles/academic/american-immigration-policy.html>
+
+-   Jewish Telegraphic Agency. (1949). *Bottle commission reports to Congress, asks elimination of discrimination from DP law.* <https://www.jta.org/archive/bottle-commission-reports-to-congress-asks-elimination-of-discrimination-from-dp-law>
+
+-   Truman, H. S. (1948, June 25). *Statement by the President upon signing the Displaced Persons Act.* The American Presidency Project. <https://www.presidency.ucsb.edu/documents/statement-the-president-upon-signing-the-displaced-persons-act>
+
+-   United States Holocaust Memorial Museum. (n.d.-a). *Displaced persons.* Holocaust Encyclopedia. <https://encyclopedia.ushmm.org/content/en/article/displaced-persons>
+
+-   United States Holocaust Memorial Museum. (n.d.-b). *United Nations Relief and Rehabilitation Administration.*<https://encyclopedia.ushmm.org/content/en/article/united-nations-relief-and-rehabilitation-administration>
+
+-   United States Holocaust Memorial Museum. (n.d.-c). *The Kielce pogrom: A blood libel massacre of Holocaust survivors.* <https://encyclopedia.ushmm.org/content/en/article/the-kielce-pogrom-a-blood-libel-massacre-of-holocaust-survivors>
+
+-   United States Holocaust Memorial Museum. (n.d.-d). *Brihah.* <https://encyclopedia.ushmm.org/narrative/5217/en>
+
+-   United States Holocaust Memorial Museum. (n.d.-e). *Cyprus detention camps.*<https://encyclopedia.ushmm.org/content/en/article/cyprus-detention-camps>
+
+-   Yad Vashem. (n.d.). *Anti-Jewish violence in Poland after liberation.*<https://www.yadvashem.org/articles/general/anti-jewish-violence-in-poland-after-liberation>
